@@ -1,4 +1,4 @@
-The configuration options for ngen-cal are separated into main sections.
+The configuration options for ngen-cal are separated into main sections described blow.  A complete [example configuration file](https://github.com/NOAA-OWP/ngen-cal/blob/master/python/example_config.yaml) with commented options is available on the repository.
 
 ## General
 The general block contains model agnostic configuration of the software.  The following is a complete general configuration block
