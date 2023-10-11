@@ -1,5 +1,5 @@
 # Repository Packages
-This repository contains three ngen namespace packages supporting
+This repository contains three ngen namespace packages supporting [ngen](https://github.com/noaa-owp/ngen)
 1. ngen-cal
 2. ngen-config
 3. ngen-init-config
