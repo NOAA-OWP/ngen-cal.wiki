@@ -11,4 +11,5 @@ An [example configuration file](https://github.com/NOAA-OWP/ngen-cal/blob/master
 
 In this example file, comment blocks explain the various options.
 
-Note that this package has not been updated to use the latest hydrofabric geopackages yet, see [issue #65](https://github.com/NOAA-OWP/ngen-cal/issues/65).
+> **Note**
+> This package has not been updated to use the latest hydrofabric geopackages yet, see [issue #65](https://github.com/NOAA-OWP/ngen-cal/issues/65).
