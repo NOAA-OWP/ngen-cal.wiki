@@ -13,3 +13,11 @@ These options are also described in the [[Configuration Options]] wiki page.
 
 > **Note**
 > This package has not been updated to use the latest hydrofabric geopackages yet, see [issue #65](https://github.com/NOAA-OWP/ngen-cal/issues/65).
+
+# Prerequisites
+
+A local build/install of the ngen model engine is required.  See [this guide](https://github.com/NOAA-OWP/ngen/wiki/Building) for more information.
+
+# Initial Configuration
+> **Warning**
+> TODO
