@@ -29,62 +29,6 @@ An [example configuration file](https://github.com/NOAA-OWP/ngen-cal/blob/master
 See comment blocks in the aforementioned example file for explanation of configuration options.
 Options are also described in the [[Configuration Options]] wiki page.
 
-<details>
-<summary>Note: ngen.cal is not compliant with latest geopackage Hydrofabric </summary>
-
-> `ngen.cal` has not been updated to use the latest hydrofabric geopackages yet, see [issue #65](https://github.com/NOAA-OWP/ngen-cal/issues/65).
-> Some [helper code](https://github.com/NOAA-OWP/ngen/blob/3c1c8e81148c7db8865a88a3e7c4c284f9a535f4/utilities/hydrofabric_test/test_ngen.py) exists in various places on the ngen repository that may help in converting geopackage to geojson inputs.
-> The relevant functionality are these two functions.
-> You can copy this to a file, `convert_hydrofab.py` and install geopandas in your virtual environment to use it (`pip install geopandas`).
-
-```python
-import geopandas as gpd
-import pandas as pd
-from pathlib import Path
-import sys
-
-def make_x_walk(hydrofabric):
-    """
-
-    Args:
-        hydrofabric (_type_): _description_
-    """
-    attributes = gpd.read_file(hydrofabric, layer="flowpath_attributes").set_index('id')
-    x_walk = pd.Series( attributes[ ~ attributes['rl_gages'].isna() ]['rl_gages'] )
-
-    data = {}
-    for wb, gage in x_walk.items():
-        data[wb] = {'Gage_no':[gage]}
-    import json
-    with open('crosswalk.json', 'w') as fp:
-        json.dump(data, fp, indent=2)
-
-def make_geojson(hydrofabric: Path):
-    """Create the various required geojson/json files from the geopkg
-
-    Args:
-        hydrofabric (Path): path to hydrofabric geopkg
-    """
-    try:
-        catchments = gpd.read_file(hydrofabric, layer="divides")
-        nexuses = gpd.read_file(hydrofabric, layer="nexus")
-        flowpaths = gpd.read_file(hydrofabric, layer="flowpaths")
-        #edge_list = pd.DataFrame(gpd.read_file(hydrofabric, layer="flowpath_edge_list").drop(columns='geometry'))
-        make_x_walk(hydrofabric)
-        catchments.to_file("catchments.geojson")
-        nexuses.to_file("nexus.geojson")
-        flowpaths.to_file("flowpaths.geojson")
-        #edge_list.to_json("flowpath_edge_list.json", orient='records', indent=2)
-    except Exception as e:
-        print(f"Unable to use hydrofabric file {hydrofabric}")
-        print(str(e))
-        raise RuntimeError
-
-if __name__ == "__main__":
-    make_geojson(sys.argv[1])
-```
-</details>
-
 ### Configuring `ngen.cal`
 
 ```yaml
